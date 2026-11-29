@@ -1,6 +1,6 @@
 # Draft: Add Auto Repeater external Transceiver app
 
-Status: preparation only. Software checks passed; physical testing and contributor review remain pending. Craig has explicitly requested no upstream submission.
+Status: preparation, now being readied for upstream submission at Craig's instruction (2026-11-29). Software checks passed. A first live hardware confirmation (UI boots and enters listening state on a real HackRF One) has been done — see [README.md](README.md#first-live-hardware-confirmation-2026-11-29). The full real-RF test plan below and contributor review remain pending.
 
 ## Brief description
 
@@ -14,7 +14,7 @@ Meshtastic and combined-fork updater/release changes are excluded. This contribu
 
 ## Proof it compiles
 
-[Passing build](https://github.com/Nhscan/mayhem-firmware-Repeater-PortaMeshRF-fork/actions/runs/45519543490), source `d24764597b3496fafde86f21a911e9c2dc2cbfb6`, identifier `rpt_d247645`.
+[Passing build](https://github.com/Nhscan/mayhem-firmware-repeater-fork/actions/runs/45519543490), source `d24764597b3496fafde86f21a911e9c2dc2cbfb6`, identifier `rpt_d247645`.
 
 ```text
 Space remaining in flash ROM: 1280 bytes (0.1%)
@@ -30,8 +30,9 @@ All six host regression programs passed. Flash margin is small and must be reche
 
 ## Proof of physical device testing
 
-Pending on this isolated candidate. Earlier combined-fork tests are background only.
-After testing, provide the exact commit, build identifier, PortaPack model, SD contents and screenshots/video. Only then include the required physical-test statement from AGENT.md.
+A first confirmation exists: the external Auto Repeater UI was run live on a real HackRF One (device-connected via Mayhem Hub / hackrf.app, WebUSB Live Screen), configured for RX 906.8750 MHz / TX 906.1250 MHz, Raw IQ mode, and entered `AUTO ON - LISTENING` after Start was pressed — see the screenshot in [README.md](README.md#first-live-hardware-confirmation-2026-11-29). This was on firmware `6084abb4` (the pre-split combined fork, same Auto Repeater source now isolated here), not yet the rebuilt isolated candidate `76b601a4` specifically.
+
+Not yet done: flashing the exact isolated-candidate build and running the full cycle below against real RF peers. Steps 1-6 of the test plan remain outstanding beyond "the app boots and listens."
 
 ## Real emitter/receiver test plan
 
@@ -45,8 +46,8 @@ After testing, provide the exact commit, build identifier, PortaPack model, SD c
 ## Documentation and licensing
 
 - [ ] Contributor reviewed the final code and can maintain it.
-- [ ] Exact candidate physically tested, with screenshots/video and real RF evidence.
-- [ ] Compile, flash/RAM and external layout evidence attached.
+- [ ] Exact candidate physically tested, with screenshots/video and real RF evidence (partial: UI/listening state confirmed live on real hardware; full automatic RX→delay→TX→RX cycle against a real RF peer still pending).
+- [x] Compile, flash/RAM and external layout evidence attached.
 - [ ] Attribution and GPL-3.0-compatible contribution rights verified.
 - [ ] Contributing guidelines reviewed and wiki documentation commitment accepted.
 - [ ] Final scope and description approved before opening upstream PR.

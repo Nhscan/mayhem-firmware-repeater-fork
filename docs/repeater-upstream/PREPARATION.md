@@ -1,6 +1,6 @@
 # Auto Repeater integration and validation
 
-Status: software validation passed; hardware validation pending. This branch is for preparation only and has not been submitted upstream.
+Status: software validation passed; a first live hardware confirmation done (UI boots and listens on a real HackRF One, see README.md); the full hardware validation plan is still pending. This is now being prepared for upstream submission at Craig's instruction (2026-11-29) but has not been submitted yet.
 
 Validated source: `d24764597b3496fafde86f21a911e9c2dc2cbfb6`. Baseline: Mayhem next at `5bc230848cb17c666f34d07b70062bed682da1a2`. Repeater source was separated from Nhscan's combined fork at `d2113491810f9877a087c0d43bea785d93bfecbd`.
 
@@ -20,7 +20,7 @@ Meshtastic, global SD-loader fallback, updater implementation changes, combined-
 
 ## Evidence
 
-[Passing GNU Arm GCC 9.2.1 / Ninja build](https://github.com/Nhscan/mayhem-firmware-Repeater-PortaMeshRF-fork/actions/runs/45519543490). Build identifier `rpt_d247645`.
+[Passing GNU Arm GCC 9.2.1 / Ninja build](https://github.com/Nhscan/mayhem-firmware-repeater-fork/actions/runs/45519543490). Build identifier `rpt_d247645`.
 
 Six regression programs pass locally and on Linux: control (including 1,000 automatic cycles), SUB parsing, actual IQ envelope recognition, capture quality/UI repaint logic, real file conversion routines and SD radio copy/integrity failure handling.
 
@@ -43,11 +43,11 @@ The install checker validates the exact 1 MiB firmware checksum and the USTAR ar
 
 ## Remaining work before submission
 
-1. Physically test this exact candidate: UI, repeated automatic IQ/audio cycles, real RF peers, gain, stop/cancel and app exit/re-entry.
+1. Physically test this exact candidate: UI, repeated automatic IQ/audio cycles, real RF peers, gain, stop/cancel and app exit/re-entry. (Partial: UI confirmed live and entering listening state on a real HackRF One via Mayhem Hub, on the pre-split firmware carrying the same Auto Repeater source — see README.md. Full automatic cycle against a real RF peer, and a test of the rebuilt isolated candidate specifically, still needed.)
 2. Test saved files, missing/mismatched SD modules, SD errors and normal Capture/Replay/Audio RX after the integration.
-3. Collect exact settings, hardware model, screenshots/video and source/build identification.
+3. Collect exact settings, hardware model, screenshots/video and source/build identification. (Partial: one screenshot collected, see README.md.)
 4. Review final code, licensing/attribution, contribution guidelines and wiki commitments with the contributor.
-5. Obtain Craig's explicit instruction before any upstream interaction; current instruction is preparation only.
+5. Craig's instruction as of 2026-11-29: prepare this for upstream submission (previously preparation-only). Items 1-4 above are still not fully complete; the PR should reflect that honestly rather than claim full testing.
 
 The 1,280-byte flash margin is small. A future upstream rebase may exceed it and requires a fresh build. Earlier combined-fork hardware tests do not validate this isolated candidate.
 
